@@ -17,6 +17,9 @@ ENTRY = (
 
 
 def main() -> None:
+    # The gate allows 1 to 120 characters; refuse to write an invalid entry.
+    if not 1 <= len(ENTRY) <= 120:
+        raise ValueError(f"entry is {len(ENTRY)} characters, gate needs 1-120")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(ENTRY)
